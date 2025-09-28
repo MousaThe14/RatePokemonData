@@ -32,7 +32,7 @@ sd.p =  function(x){
 
 
 average_ratings <- read.csv("average-ratings_enriched_151Ratings.csv")
-raw_ratings <- read.csv("all-ratings_enriched_151Ratings.csv")
+raw_ratings <- read.csv("all-ratings_enriched_151Ratings.csv") %>%   subset(select = -c(X))
 globalAverageTraits <- read.csv("GlobalAverages_151Ratings.csv")
 globalAverageGenerations <- read.csv("GlobalAverage-Gen.csv")
 globalSDs <- average_ratings %>% summarise(PopularitySD = mean(PopularitySD), MeanDesignSD = mean(MeanDesignSD))
@@ -131,7 +131,7 @@ LeastPopular50 <- average_ratings %>% slice_min(Popularity, n = 150)
 LeastPopular50ByGen <- LeastPopular50 %>% group_by(Generation)
 
 
-UnpopularUnattractive <- inner_join(UglyUncute, LeastPopular50)
+UnpopularUnattractive <- inner_join(UglyUncute, LeastPopular50) %>% subset(select = -c(X))%>% slice_min(Popularity, n = 20)
 
 LeastPopLeastCute <- inner_join(LeastPopular50, uncute30)
 LeastPopUgly <- inner_join(LeastPopular50, ugliest30)
@@ -172,16 +172,31 @@ names(UnpopularUnattractive) <- c("DexNum",
                           "AvgCuteness",
                           "AvgCoolness",
                           "AvgBeauty",
-                          "AvgPopularity")
+                          "AvgPopularity",
+                          "Rating Total",
+                          "Generation",
+                          "Region",
+                          "Order",
+                          "PopularitySD",
+                          "MeanDesignSD",
+                          "Type1",
+                          "Type2",
+                          "TypeID1",
+                          "TypeID2",
+                          "GimmickFactor"
+                          )
 
 
 
 #unattractiveRatings<- inner_join(UnpopularUnattractive, raw_ratings)
+
+UnpopularUnattractive <- UnpopularUnattractive %>% arrange(AvgPopularity) %>% slice_min(AvgPopularity, n = 20) 
+
 unattractiveNames <- UnpopularUnattractive %>% subset(select = PokemonName)
 
-unatractiveRatings <- inner_join(unattractiveNames,raw_ratings) 
+unattractiveRatings <- inner_join(unattractiveNames,raw_ratings) 
 
-unatractiveRatings_long <-  unatractiveRatings %>%
+unattractiveRatings_long <-  unattractiveRatings %>%
   pivot_longer(cols = c(Complexity,
                         Realism,
                         Artificiality,
@@ -208,6 +223,7 @@ unatractiveRatings_long <-  unatractiveRatings %>%
 # nrow(RellorRatings4)
 # nrow(RellorRatings5)
 
+##### Individual Graphs for Modes
 
 plot_theme <- theme(axis.line = element_line(colour = "#21386E"),
                     panel.grid.major = element_line(color = "#FFCB05"),
@@ -216,16 +232,125 @@ plot_theme <- theme(axis.line = element_line(colour = "#21386E"),
                     panel.background = element_blank(),
                     element_text(family = "Pokemon Solid"))
 
-unatractiveRatings_long <- unatractiveRatings_long  %>% filter(Category == "Beauty" | Category ==  "Cuteness" | Category ==  "Popularity")
+unattractiveRatings_long <- unattractiveRatings_long  %>% 
+  filter(Category == "Beauty" | Category ==  "Cuteness" | Category ==  "Popularity")
 
-ggplot(unatractiveRatings_long %>% filter(PokemonName == "Rellor"), aes(x = Ratings)) +
+ggplot(unattractiveRatings_long %>% filter(PokemonName == "Rellor"), aes(x = Ratings)) +
   geom_bar() +
   facet_wrap(~toupper(Category)) +
+  labs(title = "Rellor Totals") +
   plot_theme
 
 
+ggplot(unattractiveRatings_long %>% filter(PokemonName == "Crabominable"), aes(x = Ratings)) +
+  geom_bar() +
+  facet_wrap(~toupper(Category)) +
+  labs(title = "Crabominable Totals") +
+  plot_theme
+
+ggplot(unattractiveRatings_long %>% filter(PokemonName == "Hypno"), aes(x = Ratings)) +
+  geom_bar() +
+  facet_wrap(~toupper(Category)) +
+  labs(title = "Hypno Totals") +
+  plot_theme
+
+ggplot(unattractiveRatings_long %>% filter(PokemonName == "Conkeldurr"), aes(x = Ratings)) +
+  geom_bar() +
+  facet_wrap(~toupper(Category)) +
+  labs(title = "Conkeldurr Totals") +
+  plot_theme
+
+ggplot(unattractiveRatings_long %>% filter(PokemonName == "Galarian Stunfisk"), aes(x = Ratings)) +
+  geom_bar() +
+  facet_wrap(~toupper(Category)) +
+  labs(title = "Galarian Stunfisk Totals") +
+  plot_theme
+
+ggplot(unattractiveRatings_long %>% filter(PokemonName == "Jynx"), aes(x = Ratings)) +
+  geom_bar() +
+  facet_wrap(~toupper(Category)) +
+  labs(title = "Jynx Totals") +
+  plot_theme
+
+ggplot(unattractiveRatings_long %>% filter(PokemonName == "Barbaracle"), aes(x = Ratings)) +
+  geom_bar() +
+  facet_wrap(~toupper(Category)) +
+  labs(title = "Barbaracle Totals") +
+  plot_theme
+
+ggplot(unattractiveRatings_long %>% filter(PokemonName == "Incarnate Tornadus"), aes(x = Ratings)) +
+  geom_bar() +
+  facet_wrap(~toupper(Category)) +
+  labs(title = "Incarnate Tornadus") +
+  plot_theme
+
+ggplot(unattractiveRatings_long %>% filter(PokemonName == "Incarnate Landorus"), aes(x = Ratings)) +
+  geom_bar() +
+  facet_wrap(~toupper(Category)) +
+  labs(title = "Incarnate Landorus") +
+  plot_theme
+
+ggplot(unattractiveRatings_long %>% filter(PokemonName == "Incarnate Thundurus"), aes(x = Ratings)) +
+  geom_bar() +
+  facet_wrap(~toupper(Category)) +
+  labs(title = "Incarnate Thundurus") +
+  plot_theme
+
+ggplot(unattractiveRatings_long %>% filter(PokemonName == "Bruxish"), aes(x = Ratings)) +
+  geom_bar() +
+  facet_wrap(~toupper(Category)) +
+  labs(title = "Bruxish") +
+  plot_theme
+
+ggplot(unattractiveRatings_long %>% filter(PokemonName == "Binacle"), aes(x = Ratings)) +
+  geom_bar() +
+  facet_wrap(~toupper(Category)) +
+  labs(title = "Binacle") +
+  plot_theme
+
+ggplot(unattractiveRatings_long %>% filter(PokemonName == "Throh"), aes(x = Ratings)) +
+  geom_bar() +
+  facet_wrap(~toupper(Category)) +
+  labs(title = "Throh") +
+  plot_theme
 
 
+ggplot(unattractiveRatings_long %>% filter(PokemonName == "Gurdurr"), aes(x = Ratings)) +
+  geom_bar() +
+  facet_wrap(~toupper(Category)) +
+  labs(title = "Gurdurr") +
+  plot_theme
+
+
+ggplot(unattractiveRatings_long %>% filter(PokemonName == "Probopass"), aes(x = Ratings)) +
+  geom_bar() +
+  facet_wrap(~toupper(Category)) +
+  labs(title = "Probopass") +
+  plot_theme
+
+ggplot(unattractiveRatings_long %>% filter(PokemonName == "Drowzee"), aes(x = Ratings)) +
+  geom_bar() +
+  facet_wrap(~toupper(Category)) +
+  labs(title = "Drowzee") +
+  plot_theme
+
+ggplot(unattractiveRatings_long %>% filter(PokemonName == "Alolan Raticate"), aes(x = Ratings)) +
+  geom_bar() +
+  facet_wrap(~toupper(Category)) +
+  labs(title = "Alolan Raticate") +
+  plot_theme
+
+ggplot(unattractiveRatings_long %>% filter(PokemonName == "Rhyperior"), aes(x = Ratings)) +
+  geom_bar() +
+  facet_wrap(~toupper(Category)) +
+  labs(title = "Rhyperior") +
+  plot_theme
+
+ggplot(unattractiveRatings_long %>% filter(PokemonName == "Magmortar"), aes(x = Ratings)) +
+  geom_bar() +
+  facet_wrap(~toupper(Category)) +
+  labs(title = "Magmortar") +
+  plot_theme
 #####
 
 
