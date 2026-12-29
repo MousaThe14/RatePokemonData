@@ -268,8 +268,8 @@ typeMeanLongCatHumanoid <- typeMeanLong %>% filter(Category=="Humanoid")
 ggplot(typeMeanLongCatHumanoid, aes(x=Type, y=Mean, fill=Type)) +
   geom_col()+
   labs(title="Mean Humanoid Rating by Type")+
-  geom_hline(aes(yintercept = globalAverage$Humanoid),linewidth=2, color="red", show.legend = TRUE)+
-  annotate("text", x=5, globalAverage$Humanoid, label="Global Average: 2.153", size=10, color="red", vjust=-7,hjust=-0.15)+
+  geom_hline(aes(yintercept = globalAverages$Humanoid),linewidth=2, color="red", show.legend = TRUE)+
+  annotate("text", x=5, globalAverages$Humanoid, label="Global Average: 2.153", size=10, color="red", vjust=-7,hjust=-0.15)+
   scale_fill_manual(values = typeColorPaletteCharon)+
   plotTheme +
   theme(legend.position="none")
@@ -294,9 +294,9 @@ plotHumanOverTime <- ggplot(humanAverageOverTime%>%mutate_at("Generation", as.in
 
 plotHumanOverTimeDishonest <- ggplot(humanAverageOverTime%>%mutate_at("Generation", as.integer), aes(x=Generation, y = AverageHumanity, color=AverageHumanity))+
   geom_line(color="black", linewidth = 2)+
-  #geom_hline(aes(yintercept = globalAverage$Humanoid),linewidth=5, color="red",show.legend=TRUE)+
+  #geom_hline(aes(yintercept = globalAverages$Humanoid),linewidth=5, color="red",show.legend=TRUE)+
   geom_point(size=7) +
-  #annotate("text", x=5, globalAverage$Humanoid, label="Global Average: 2.156689", size=15, color="red", vjust=-5)+
+  #annotate("text", x=5, globalAverages$Humanoid, label="Global Average: 2.156689", size=15, color="red", vjust=-5)+
   scale_x_continuous(breaks = breaks_pretty(n=9))+
   labs(title = "Average Humanoid Rating of Pokemon Over Time") +
   xlab("Pokemon Generation") +
@@ -334,13 +334,13 @@ dev.off()
 
 humanoidPopularityAverage <- ggplot(average_ratings, aes(x = Humanoid, y=Popularity))+
   geom_point() +
-  geom_hline(aes(yintercept = globalAverage$Popularity),linewidth=2, color="red",show.legend=TRUE)+
-  annotate("text", x=5, globalAverage$Popularity, label=(paste0("Average Popularity: ", globalAverage$Popularity)), size=10, color="red", vjust=1,hjust=1)
+  geom_hline(aes(yintercept = globalAverages$Popularity),linewidth=2, color="red",show.legend=TRUE)+
+  annotate("text", x=5, globalAverages$Popularity, label=(paste0("Average Popularity: ", globalAverages$Popularity)), size=10, color="red", vjust=1,hjust=1)
   geom_curve()
 
-average_ratings %>% filter(Popularity < globalAverage$Popularity) %>% nrow()
+average_ratings %>% filter(Popularity < globalAverages$Popularity) %>% nrow()
 # 611 are less popular than average
-average_ratings %>% filter(Popularity > globalAverage$Popularity) %>% nrow()
+average_ratings %>% filter(Popularity > globalAverages$Popularity) %>% nrow()
 # 640 are more popular than average
 
 
