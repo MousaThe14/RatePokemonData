@@ -126,9 +126,9 @@ categoryColorPaletteContest <- c("Cuteness" = "#D2458D",
                           "Beauty" = "#1E93C0",
                           "Artificiality" = "#0E6929",
                           "Realism" = "#CCA100",
-                          "Humanoid" = "tan3",
+                          "Humanoid" = "#CD853F",
                           "Fantasy" = "#892D5C",
-                          "Complexity" = "grey71",
+                          "Complexity" = "#B5B5B5",
                           "Popularity" = "#DEC240") 
 
 
@@ -152,3 +152,21 @@ typeColorPaletteCustom <- c("Grass" = "forestgreen",
                       "Dragon" = "slateblue4",
                       "Fairy" = "plum")
 
+typeColorPaletteCharon <- c("Grass" = "#11CC33",
+                            "Water" = "#3377FF",
+                            "Fire" = "#FF6611",
+                            "Electric" = "#F7D711",
+                            "Normal" = "#DDDDCC",
+                            "Fighting" = "#BB1122",
+                            "Flying" = "#CCBBFF",
+                            "Rock" = "#664433",
+                            "Ground" = "#EEBB77",
+                            "Steel" = "#558888",
+                            "Poison" = "#CC22CC",
+                            "Bug" = "#AAEE33",
+                            "Psychic" = "#FF3377",
+                            "Ghost" = "#663388",
+                            "Dark" = "#334466",
+                            "Ice" = "#33DDFF",
+                            "Dragon" = "#1144AA",
+                            "Fairy" = "#FF88BB")

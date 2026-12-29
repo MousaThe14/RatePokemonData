@@ -148,6 +148,9 @@ mean_category_types <- types_cats_long2 %>%
   group_by(Type, Category) %>% 
   summarise(MeanRating = mean(MeanRating)) 
 
+
+
+
 # png(filename = "TypeCategoryViolin.png", width = 1000, height = 1400)
 ggplot(types_cats_long2 %>% filter(Type != "No 2nd Type"), aes(x = Type, y = MeanRating, fill = Type)) +
   geom_violin() +
@@ -189,6 +192,19 @@ ggplot(typeModeLongCat, aes(x = Category, y = Mode, fill = Type, group = Type)) 
   facet_wrap(~Type) +
   ggtheme
 dev.off()
+
+
+
+
+meanTypes <- mean_category_types %>% filter_out(Type=="No 2nd Type") %>%pivot_wider(names_from=Category, values_from = MeanRating)
+
+ggplot(meanTypes, aes(x = Type,y = Humanoid, fill = Type)) +
+  geom_col() +
+  scale_fill_manual(values = typeColorPalette) +
+  scale_x_continuous(breaks = breaks_pretty())
+
+
+
 
 
 theme(axis.text.x = element_text(size = 11),

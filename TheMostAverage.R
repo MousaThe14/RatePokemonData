@@ -47,6 +47,13 @@ meanPop <-  mean(averages_ratings$Popularity) #
 popSD <- sd.p(averages_ratings$Popularity)
 
 
+#####Average Humanoidness####
+
+underMeanHumanod <- averages - sds
+overMeanHumanoid <- averages + sds
+
+averages_ratings %>% filter(Complexity >= undermean$Complexity &
+                              Complexity <= overmean$Complexity)
 
 ##### First pass, Within SD #####                           
 undermean <- averages - sds
